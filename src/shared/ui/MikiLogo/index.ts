@@ -1,0 +1,1 @@
+export { MikiLogo } from "./MikiLogo";
