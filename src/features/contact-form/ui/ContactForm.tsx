@@ -6,7 +6,7 @@ import { Icon } from "@shared/ui/Icon";
 export interface ContactFormData {
   name: string;
   phone: string;
-  channel: "telegram" | "whatsapp" | "phone" | "email";
+  channel: "telegram" | "max" | "whatsapp" | "phone";
   message: string;
 }
 
@@ -35,7 +35,7 @@ export function ContactForm({ onSubmit }: ContactFormProps) {
     <form className="order-form" onSubmit={handleSubmit}>
       <h3>Оставить заявку</h3>
       <p style={{ opacity: 0.6, margin: "0 0 8px", fontSize: 13 }}>
-        Заполните форму — мы свяжемся в течение 30 минут с 11 до 21.
+        Заполните форму или сразу напишите на один из номеров.
       </p>
       <div className="field">
         <label>Имя</label>
@@ -49,9 +49,9 @@ export function ContactForm({ onSubmit }: ContactFormProps) {
         <label>Удобный канал связи</label>
         <select value={form.channel} onChange={onChange("channel")}>
           <option value="telegram">Telegram</option>
+          <option value="max">MAX</option>
           <option value="whatsapp">WhatsApp</option>
           <option value="phone">Звонок</option>
-          <option value="email">Email</option>
         </select>
       </div>
       <div className="field">
@@ -59,7 +59,7 @@ export function ContactForm({ onSubmit }: ContactFormProps) {
         <textarea
           value={form.message}
           onChange={onChange("message")}
-          placeholder="Например: латина E-класс, размер S, к 15 июня"
+          placeholder="Например: Боди Bolero, черный, размер S"
         />
       </div>
       <button className="btn primary" type="submit" style={{ marginTop: 8 }}>

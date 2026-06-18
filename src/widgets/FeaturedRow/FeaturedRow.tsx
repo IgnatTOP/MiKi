@@ -10,16 +10,16 @@ interface FeaturedRowProps {
 }
 
 export function FeaturedRow({ openProduct }: FeaturedRowProps) {
-  const featured = PRODUCTS.filter((p) => p.tag === "NEW").slice(0, 4);
+  const featured = PRODUCTS.slice(0, 4);
   return (
     <section className="section">
       <div className="section-head">
         <div>
-          <div className="eyebrow" style={{ marginBottom: 14 }}>Новинки сезона</div>
+          <div className="eyebrow" style={{ marginBottom: 14 }}>Подборка Марии</div>
           <h2>
-            Только&nbsp;что
+            Первые модели
             <br />
-            <em style={{ fontStyle: "italic" }}>из&nbsp;ателье.</em>
+            <em style={{ fontStyle: "italic" }}>из&nbsp;каталога.</em>
           </h2>
         </div>
         <a
@@ -31,7 +31,7 @@ export function FeaturedRow({ openProduct }: FeaturedRowProps) {
             if (el) window.scrollTo({ top: el.offsetTop - 80, behavior: "smooth" });
           }}
         >
-          Все новинки{" "}
+          Открыть каталог{" "}
           <span className="arrow">
             <Icon name="arrow" size={16} />
           </span>

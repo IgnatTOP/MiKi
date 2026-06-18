@@ -14,7 +14,7 @@ export function Hero({ goShop }: HeroProps) {
       <div className="hero-text">
         <div>
           <div className="eyebrow" style={{ marginBottom: 28 }}>
-            СЕЗОН 2026 · LATIN & STANDARD
+            MiKi · BALLROOM DANCE WEAR
           </div>
           <h1>
             Одежда,
@@ -26,8 +26,8 @@ export function Hero({ goShop }: HeroProps) {
         </div>
         <div className="hero-meta">
           <p>
-            Мульти-бренд танцевальной одежды. От тренировочного купальника до конкурсного платья — собираем образ под
-            вашу программу.
+            Тренировочные боди и брюки для бальных танцев. Реальные модели из новой подборки — с фото, ценами и
+            заказом через менеджера.
           </p>
           <button className="btn primary" onClick={goShop}>
             Открыть каталог{" "}
@@ -41,7 +41,7 @@ export function Hero({ goShop }: HeroProps) {
         <Placeholder
           tag="hero · latin couple in motion"
           tone="dark"
-          src={IMAGES.hero(1400, 1700)}
+          src={IMAGES.hero()}
           style={{ width: "100%", height: "100%" }}
         />
       </div>

@@ -1,20 +1,20 @@
 "use client";
 
-import { BRANDS, PRODUCTS, SUBCATS } from "@shared/config/data";
+import { AUDIENCES, DEPARTMENT_AUDIENCES, MAX_PRICE, MIN_PRICE, PRODUCTS, SUBCATS } from "@shared/config/data";
 import { rub } from "@shared/lib/format";
-import type { CategoryId } from "@shared/types";
+import type { AudienceId, CategoryId } from "@shared/types";
 
 export interface CatalogFiltersState {
+  audienceFilter: AudienceId | null;
   subFilter: string | null;
-  brandFilter: string | null;
   priceMax: number;
 }
 
 interface CatalogFiltersProps {
   activeCat: CategoryId;
   value: CatalogFiltersState;
+  onAudienceChange: (audience: AudienceId | null) => void;
   onSubChange: (sub: string | null) => void;
-  onBrandChange: (brand: string | null) => void;
   onPriceChange: (price: number) => void;
   onReset: () => void;
 }
@@ -22,16 +22,48 @@ interface CatalogFiltersProps {
 export function CatalogFilters({
   activeCat,
   value,
+  onAudienceChange,
   onSubChange,
-  onBrandChange,
   onPriceChange,
   onReset,
 }: CatalogFiltersProps) {
-  const subs = activeCat !== "all" ? SUBCATS[activeCat] || [] : [];
-  const { subFilter, brandFilter, priceMax } = value;
+  const activeAudiences = DEPARTMENT_AUDIENCES[activeCat];
+  const visibleAudiences = AUDIENCES.filter((a) => activeAudiences.includes(a.id));
+  const selectedAudiences = value.audienceFilter ? [value.audienceFilter] : activeAudiences;
+  const subs = Array.from(
+    new Set(selectedAudiences.flatMap((audience) => SUBCATS[activeCat][audience] ?? [])),
+  );
+  const { audienceFilter, subFilter, priceMax } = value;
 
   return (
     <aside className="filters">
+      <div className="filter-block">
+        <h4>Для кого</h4>
+        <div className="filter-list">
+          <button
+            className={`filter-item ${!audienceFilter ? "active" : ""}`}
+            onClick={() => onAudienceChange(null)}
+          >
+            <span>Все</span>
+            <span className="count">{PRODUCTS.filter((p) => p.department === activeCat).length}</span>
+          </button>
+          {visibleAudiences.map((audience) => {
+            const count = PRODUCTS.filter(
+              (p) => p.department === activeCat && p.audience === audience.id,
+            ).length;
+            return (
+              <button
+                key={audience.id}
+                className={`filter-item ${audienceFilter === audience.id ? "active" : ""}`}
+                onClick={() => onAudienceChange(audience.id === audienceFilter ? null : audience.id)}
+              >
+                <span>{audience.label}</span>
+                <span className="count">{count}</span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
       {subs.length > 0 && (
         <div className="filter-block">
           <h4>Подкатегория</h4>
@@ -43,7 +75,12 @@ export function CatalogFilters({
               <span>Все</span>
             </button>
             {subs.map((s) => {
-              const count = PRODUCTS.filter((p) => p.cat === activeCat && p.sub === s).length;
+              const count = PRODUCTS.filter(
+                (p) =>
+                  p.department === activeCat &&
+                  (!audienceFilter || p.audience === audienceFilter) &&
+                  p.sub === s,
+              ).length;
               return (
                 <button
                   key={s}
@@ -59,39 +96,12 @@ export function CatalogFilters({
         </div>
       )}
       <div className="filter-block">
-        <h4>Бренд</h4>
-        <div className="filter-list">
-          <button
-            className={`filter-item ${!brandFilter ? "active" : ""}`}
-            onClick={() => onBrandChange(null)}
-          >
-            <span>Все бренды</span>
-          </button>
-          {BRANDS.map((b) => {
-            const count = PRODUCTS.filter(
-              (p) => p.brand === b.name && (activeCat === "all" || p.cat === activeCat),
-            ).length;
-            if (count === 0) return null;
-            return (
-              <button
-                key={b.name}
-                className={`filter-item ${brandFilter === b.name ? "active" : ""}`}
-                onClick={() => onBrandChange(b.name === brandFilter ? null : b.name)}
-              >
-                <span>{b.italic ? <em>{b.name}</em> : b.name}</span>
-                <span className="count">{count}</span>
-              </button>
-            );
-          })}
-        </div>
-      </div>
-      <div className="filter-block">
         <h4>Цена до {rub(priceMax)}</h4>
         <input
           type="range"
-          min={1000}
-          max={90000}
-          step={1000}
+          min={MIN_PRICE}
+          max={MAX_PRICE}
+          step={500}
           value={priceMax}
           onChange={(e) => onPriceChange(+e.target.value)}
           style={{ width: "100%", accentColor: "var(--ink)" }}
@@ -107,8 +117,8 @@ export function CatalogFilters({
             marginTop: 6,
           }}
         >
-          <span>1 000 ₽</span>
-          <span>90 000 ₽</span>
+          <span>{rub(MIN_PRICE)}</span>
+          <span>{rub(MAX_PRICE)}</span>
         </div>
       </div>
       <button

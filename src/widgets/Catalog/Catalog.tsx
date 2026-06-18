@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { CATEGORIES, PRODUCTS } from "@shared/config/data";
+import { CATEGORIES, MAX_PRICE, PRODUCTS } from "@shared/config/data";
 import { ProductCard } from "@entities/product";
 import { CatalogFilters, type CatalogFiltersState } from "@features/catalog-filters";
 import type { CategoryId, Product } from "@shared/types";
@@ -15,9 +15,9 @@ interface CatalogProps {
 }
 
 const INITIAL_FILTERS: CatalogFiltersState = {
+  audienceFilter: null,
   subFilter: null,
-  brandFilter: null,
-  priceMax: 90000,
+  priceMax: MAX_PRICE,
 };
 
 export function Catalog({ activeCat, setActiveCat, openProduct }: CatalogProps) {
@@ -25,14 +25,14 @@ export function Catalog({ activeCat, setActiveCat, openProduct }: CatalogProps) 
   const [sort, setSort] = useState<SortOption>("featured");
 
   useEffect(() => {
-    setFilters((f) => ({ ...f, subFilter: null }));
+    setFilters((f) => ({ ...f, audienceFilter: null, subFilter: null }));
   }, [activeCat]);
 
   const filtered = useMemo(() => {
     let list = [...PRODUCTS];
-    if (activeCat !== "all") list = list.filter((p) => p.cat === activeCat);
+    list = list.filter((p) => p.department === activeCat);
+    if (filters.audienceFilter) list = list.filter((p) => p.audience === filters.audienceFilter);
     if (filters.subFilter) list = list.filter((p) => p.sub === filters.subFilter);
-    if (filters.brandFilter) list = list.filter((p) => p.brand === filters.brandFilter);
     list = list.filter((p) => p.price <= filters.priceMax);
     if (sort === "price-asc") list.sort((a, b) => a.price - b.price);
     if (sort === "price-desc") list.sort((a, b) => b.price - a.price);
@@ -46,10 +46,10 @@ export function Catalog({ activeCat, setActiveCat, openProduct }: CatalogProps) 
         <div className="section-head" style={{ marginBottom: 28 }}>
           <div>
             <div className="eyebrow" style={{ marginBottom: 14 }}>Каталог</div>
-            <h2>{CATEGORIES.find((c) => c.id === activeCat)?.label || "Все товары"}</h2>
+            <h2>{CATEGORIES.find((c) => c.id === activeCat)?.label || "Каталог"}</h2>
           </div>
           <p style={{ maxWidth: 360, opacity: 0.7, margin: 0 }}>
-            Цены указаны за готовый комплект. Возможен индивидуальный пошив по меркам — стоимость уточняйте у менеджера.
+            Реальные модели из актуальной подборки. Размеры и наличие уточняются у менеджера перед заказом.
           </p>
         </div>
         <div className="catalog-tabs">
@@ -74,8 +74,8 @@ export function Catalog({ activeCat, setActiveCat, openProduct }: CatalogProps) 
         <CatalogFilters
           activeCat={activeCat}
           value={filters}
+          onAudienceChange={(audience) => setFilters((f) => ({ ...f, audienceFilter: audience, subFilter: null }))}
           onSubChange={(sub) => setFilters((f) => ({ ...f, subFilter: sub }))}
-          onBrandChange={(brand) => setFilters((f) => ({ ...f, brandFilter: brand }))}
           onPriceChange={(price) => setFilters((f) => ({ ...f, priceMax: price }))}
           onReset={() => setFilters(INITIAL_FILTERS)}
         />
@@ -96,9 +96,9 @@ export function Catalog({ activeCat, setActiveCat, openProduct }: CatalogProps) 
           {filtered.length === 0 ? (
             <div style={{ padding: "64px 0", textAlign: "center", opacity: 0.5 }}>
               <div className="display" style={{ fontSize: 32, marginBottom: 8 }}>
-                Ничего не нашлось
+                Раздел готовится
               </div>
-              <div className="mono">Попробуйте сбросить фильтры</div>
+              <div className="mono">Фото и цены появятся после следующей поставки</div>
             </div>
           ) : (
             <div className="product-grid">

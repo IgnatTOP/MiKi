@@ -12,11 +12,9 @@ interface NavLink {
 const LINKS: NavLink[] = [
   { id: "home", label: "Главная" },
   { id: "shop", label: "Каталог" },
-  { id: "women", label: "Женское" },
-  { id: "men", label: "Мужское" },
-  { id: "kids", label: "Детское" },
-  { id: "shoes", label: "Обувь" },
-  { id: "accessories", label: "Аксессуары" },
+  { id: "training", label: "Тренировочная" },
+  { id: "tournament", label: "Турнир" },
+  { id: "sizes", label: "Размеры" },
   { id: "about", label: "О бренде" },
   { id: "contact", label: "Контакты" },
 ];
@@ -68,14 +66,17 @@ export function MobileMenu({ open, active, onClose, onNavigate }: MobileMenuProp
         ))}
       </nav>
       <div className="mobile-menu-foot">
-        <a className="mobile-menu-contact" href="tel:+74950001234">
+        <a className="mobile-menu-contact" href="tel:+79998673069">
           <span className="l">Телефон</span>
-          <span className="v">+7 (495) 000-12-34</span>
+          <span className="v">+7-999-867-30-69</span>
+        </a>
+        <a className="mobile-menu-contact" href="tel:+79255147562">
+          <span className="l">Дополнительно</span>
+          <span className="v">+7-925-514-75-62</span>
         </a>
         <div className="mobile-menu-social">
           <a className="icon-btn" href="#" aria-label="Telegram"><Icon name="tg" /></a>
           <a className="icon-btn" href="#" aria-label="WhatsApp"><Icon name="wa" /></a>
-          <a className="icon-btn" href="#" aria-label="Instagram"><Icon name="ig" /></a>
         </div>
       </div>
     </div>

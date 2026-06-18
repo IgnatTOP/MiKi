@@ -3,18 +3,15 @@
 import { Placeholder } from "@shared/ui/Placeholder";
 import { Icon } from "@shared/ui/Icon";
 import { IMAGES } from "@shared/config/images";
-import type { CategoryId } from "@shared/types";
 
 interface CategoryGridProps {
-  open: (id: CategoryId) => void;
+  open: (id: string) => void;
 }
 
-const ITEMS: Array<{ id: Exclude<CategoryId, "all">; title: string; sub: string; tag: string }> = [
-  { id: "women", title: "Женское", sub: "9 моделей", tag: "latin · standard" },
-  { id: "men", title: "Мужское", sub: "6 моделей", tag: "frac · shirts" },
-  { id: "kids", title: "Детское", sub: "5 моделей", tag: "juvenile" },
-  { id: "shoes", title: "Обувь", sub: "3 модели", tag: "75mm · 55mm" },
-  { id: "accessories", title: "Аксессуары", sub: "4 позиции", tag: "сетки · колготки" },
+const ITEMS: Array<{ id: string; title: string; sub: string; tag: string }> = [
+  { id: "training", title: "Тренировочная одежда", sub: "27 моделей", tag: "боди · брюки" },
+  { id: "tournament", title: "Платья для турнира", sub: "скоро", tag: "дети · девушки" },
+  { id: "sizes", title: "Размерная сетка", sub: "мужчины · девушки · дети", tag: "мерки · подбор" },
 ];
 
 export function CategoryGrid({ open }: CategoryGridProps) {
@@ -24,10 +21,10 @@ export function CategoryGrid({ open }: CategoryGridProps) {
         <div className="section-head">
           <div>
             <div className="eyebrow" style={{ marginBottom: 14 }}>Категории</div>
-            <h2>Подберите по дисциплине</h2>
+            <h2>Разделы каталога</h2>
           </div>
           <p style={{ maxWidth: 340, opacity: 0.7, margin: 0 }}>
-            Каждый раздел собран под конкретный класс и возраст. Размерные сетки RU/EU указаны в карточке товара.
+            Сначала собрали реальные позиции для девушек. Детские, мужские и турнирные разделы готовы под следующие фото.
           </p>
         </div>
       </div>
@@ -42,7 +39,7 @@ export function CategoryGrid({ open }: CategoryGridProps) {
               </div>
             </div>
             <div className="ph-wrap">
-              <Placeholder tag={c.tag} src={IMAGES.category(c.id, 700, 880)} />
+              <Placeholder tag={c.tag} src={IMAGES.category(c.id)} />
             </div>
             <div className="cat-tile-row">
               <span className="mono" style={{ opacity: 0.55 }}>{c.sub}</span>

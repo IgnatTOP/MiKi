@@ -1,9 +1,16 @@
-export type CategoryId = "all" | "women" | "men" | "kids" | "shoes" | "accessories";
+export type CategoryId = "training" | "tournament";
+export type AudienceId = "kids" | "women" | "men";
+export type ProductTag = "" | "NEW" | "SALE" | "Под заказ";
 
 export interface Category {
   id: CategoryId;
   label: string;
   count: number;
+}
+
+export interface Audience {
+  id: AudienceId;
+  label: string;
 }
 
 export interface Brand {
@@ -15,12 +22,16 @@ export interface Product {
   id: number;
   name: string;
   brand: string;
-  cat: Exclude<CategoryId, "all">;
+  department: CategoryId;
+  audience: AudienceId;
   sub: string;
   price: number;
   sizes: string[];
   colors: string[];
-  tag: "" | "NEW" | "SALE";
+  colorName: string;
+  images: string[];
+  tag?: ProductTag;
+  availability?: string;
   desc: string;
   fabric: string;
   made: string;

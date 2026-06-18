@@ -3,7 +3,6 @@
 import { Icon } from "@shared/ui/Icon";
 import { Placeholder } from "@shared/ui/Placeholder";
 import { rub } from "@shared/lib/format";
-import { IMAGES } from "@shared/config/images";
 import { useInquiry } from "../../model/InquiryContext";
 
 interface InquiryCartProps {
@@ -37,11 +36,11 @@ export function InquiryCart({ goToContact }: InquiryCartProps) {
             <div className="cart-list">
               {items.map((it, idx) => (
                 <div className="cart-row" key={idx}>
-                  <Placeholder tag="img" src={IMAGES.product(it.id, 0, 200, 267)} style={{ width: 72 }} />
+                  <Placeholder tag="img" src={it.images[0]} alt={it.name} style={{ width: 72 }} />
                   <div>
                     <div className="brand-tag" style={{ opacity: 0.5 }}>{it.brand}</div>
                     <div className="name">{it.name}</div>
-                    <div className="sub">Размер {it.size} · цвет {it.color + 1}</div>
+                    <div className="sub">Размер {it.size} · {it.colorName}</div>
                     <button className="remove" onClick={() => remove(idx)}>удалить</button>
                   </div>
                   <div className="price">{rub(it.price)}</div>

@@ -8,6 +8,7 @@ import { BrandsStrip } from "@widgets/BrandsStrip";
 import { CategoryGrid } from "@widgets/CategoryGrid";
 import { FeaturedRow } from "@widgets/FeaturedRow";
 import { Catalog } from "@widgets/Catalog";
+import { SizeChart } from "@widgets/SizeChart";
 import { About } from "@widgets/About";
 import { Contact } from "@widgets/Contact";
 import { Footer } from "@widgets/Footer";
@@ -17,29 +18,30 @@ import { ProductModal } from "@features/product-modal";
 import { SearchOverlay } from "@features/search";
 import type { CategoryId, Product } from "@shared/types";
 
-const CAT_PAGES: ReadonlyArray<CategoryId> = ["women", "men", "kids", "shoes", "accessories"];
+const CAT_PAGES: ReadonlyArray<CategoryId> = ["training", "tournament"];
 const CAT_PAGE_SET = new Set<string>(CAT_PAGES);
 
 function HomePageInner() {
   const inquiry = useInquiry();
   const [page, setPage] = useState<string>("home");
-  const [activeCat, setActiveCat] = useState<CategoryId>("all");
+  const [activeCat, setActiveCat] = useState<CategoryId>("training");
   const [openProductState, setOpenProductState] = useState<Product | null>(null);
   const [searchOpen, setSearchOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
     if (CAT_PAGE_SET.has(page)) setActiveCat(page as CategoryId);
-    if (page === "shop") setActiveCat("all");
+    if (page === "shop") setActiveCat("training");
   }, [page]);
 
   const handleNav = (id: string) => {
     setPage(id);
     if (CAT_PAGE_SET.has(id)) setActiveCat(id as CategoryId);
-    if (id === "shop") setActiveCat("all");
+    if (id === "shop") setActiveCat("training");
     setTimeout(() => {
       if (id === "about") document.getElementById("about")?.scrollIntoView({ behavior: "smooth" });
       else if (id === "contact") document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+      else if (id === "sizes") document.getElementById("size-chart")?.scrollIntoView({ behavior: "smooth" });
       else if (id === "shop" || CAT_PAGE_SET.has(id)) {
         document.getElementById("catalog")?.scrollIntoView({ behavior: "smooth" });
       } else {
@@ -88,6 +90,7 @@ function HomePageInner() {
           <CategoryGrid open={(id) => handleNav(id)} />
           <FeaturedRow openProduct={openProduct} />
           <Catalog activeCat={activeCat} setActiveCat={setActiveCat} openProduct={openProduct} />
+          <SizeChart />
           <About />
           <Contact onSubmit={submitContact} />
         </>
@@ -96,6 +99,7 @@ function HomePageInner() {
       {showShop && !showHome && (
         <>
           <Catalog activeCat={activeCat} setActiveCat={setActiveCat} openProduct={openProduct} />
+          <SizeChart />
           <About />
           <Contact onSubmit={submitContact} />
         </>
@@ -105,6 +109,13 @@ function HomePageInner() {
         <>
           <About />
           <BrandsStrip />
+          <Contact onSubmit={submitContact} />
+        </>
+      )}
+
+      {page === "sizes" && (
+        <>
+          <SizeChart />
           <Contact onSubmit={submitContact} />
         </>
       )}

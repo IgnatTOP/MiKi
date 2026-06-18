@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import { Icon } from "@shared/ui/Icon";
 import { Placeholder } from "@shared/ui/Placeholder";
 import { rub } from "@shared/lib/format";
-import { IMAGES } from "@shared/config/images";
 import type { Product } from "@shared/types";
 import { useInquiry } from "@features/inquiry";
 import { Lightbox } from "@features/lightbox";
@@ -22,11 +21,11 @@ export function ProductModal({ product, onClose }: ProductModalProps) {
   const [lightboxOpen, setLightboxOpen] = useState(false);
 
   const slides = product
-    ? [
-        { src: IMAGES.product(product.id, 0, 900, 1200), tag: `${product.brand} · ${product.name} · front`, tone: "light" as const },
-        { src: IMAGES.product(product.id, 1, 900, 1200), tag: `${product.name} · back`, tone: "dark" as const },
-        { src: IMAGES.product(product.id, 2, 900, 1200), tag: `${product.name} · detail`, tone: "light" as const },
-      ]
+    ? product.images.map((src, index) => ({
+        src,
+        tag: `${product.brand} · ${product.name} · фото ${index + 1}`,
+        tone: index % 2 === 0 ? ("light" as const) : ("dark" as const),
+      }))
     : [];
 
   useEffect(() => {
@@ -127,29 +126,37 @@ export function ProductModal({ product, onClose }: ProductModalProps) {
 
           <p className="desc">{product.desc}</p>
 
-          {product.colors.length > 1 && (
-            <div>
-              <div className="eyebrow" style={{ marginBottom: 10 }}>
-                Цвет · {color + 1} из {product.colors.length}
-              </div>
-              <div className="color-row">
-                {product.colors.map((c, i) => (
-                  <button
-                    key={i}
-                    className={`color-dot ${i === color ? "active" : ""}`}
-                    style={{ background: c }}
-                    onClick={() => setColor(i)}
-                    aria-label={`Цвет ${i + 1}`}
-                  />
-                ))}
-              </div>
+          <div>
+            <div className="eyebrow" style={{ marginBottom: 10 }}>
+              Цвет · {product.colorName}
             </div>
-          )}
+            <div className="color-row">
+              {product.colors.map((c, i) => (
+                <button
+                  key={i}
+                  className={`color-dot ${i === color ? "active" : ""}`}
+                  style={{ background: c }}
+                  onClick={() => setColor(i)}
+                  aria-label={`Цвет ${product.colorName}`}
+                />
+              ))}
+            </div>
+          </div>
 
           <div>
             <div className="eyebrow" style={{ marginBottom: 10, display: "flex", justifyContent: "space-between" }}>
               <span>Размер</span>
-              <a href="#" style={{ opacity: 0.5 }} onClick={(e) => e.preventDefault()}>таблица размеров →</a>
+              <a
+                href="#size-chart"
+                style={{ opacity: 0.5 }}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onClose();
+                  setTimeout(() => document.getElementById("size-chart")?.scrollIntoView({ behavior: "smooth" }), 200);
+                }}
+              >
+                таблица размеров →
+              </a>
             </div>
             <div className="size-row">
               {product.sizes.map((s) => (
@@ -165,9 +172,10 @@ export function ProductModal({ product, onClose }: ProductModalProps) {
           </div>
 
           <ul className="detail-list">
+            <li><span className="l">Цвет</span><span>{product.colorName}</span></li>
             <li><span className="l">Материал</span><span>{product.fabric}</span></li>
             <li><span className="l">Производство</span><span>{product.made}</span></li>
-            <li><span className="l">Срок пошива</span><span>{product.days}</span></li>
+            <li><span className="l">Наличие</span><span>{product.availability ?? "уточняется у менеджера"}</span></li>
             <li><span className="l">Категория</span><span>{product.sub}</span></li>
           </ul>
 
@@ -185,9 +193,9 @@ export function ProductModal({ product, onClose }: ProductModalProps) {
         startIndex={slide}
         images={
           product
-            ? [0, 1, 2].map((i) => ({
-                src: IMAGES.product(product.id, i as 0 | 1 | 2, 1800, 2400),
-                alt: slides[i].tag,
+            ? product.images.map((src, i) => ({
+                src,
+                alt: slides[i]?.tag ?? product.name,
               }))
             : []
         }

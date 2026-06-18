@@ -4,7 +4,6 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Icon } from "@shared/ui/Icon";
 import { Placeholder } from "@shared/ui/Placeholder";
 import { rub } from "@shared/lib/format";
-import { IMAGES } from "@shared/config/images";
 import { PRODUCTS } from "@shared/config/data";
 import type { Product } from "@shared/types";
 
@@ -39,7 +38,8 @@ export function SearchOverlay({ open, onClose, onSelect }: SearchOverlayProps) {
       (p) =>
         p.name.toLowerCase().includes(s) ||
         p.brand.toLowerCase().includes(s) ||
-        p.sub.toLowerCase().includes(s),
+        p.sub.toLowerCase().includes(s) ||
+        p.colorName.toLowerCase().includes(s),
     ).slice(0, 8);
   }, [q]);
 
@@ -54,7 +54,7 @@ export function SearchOverlay({ open, onClose, onSelect }: SearchOverlayProps) {
             ref={inputRef}
             value={q}
             onChange={(e) => setQ(e.target.value)}
-            placeholder="Поиск по каталогу — платье, фрак, размер S..."
+            placeholder="Поиск по каталогу — Bolero, Barbara, брюки, черный..."
           />
           <button onClick={onClose} className="mono" style={{ opacity: 0.55 }}>ESC</button>
         </div>
@@ -66,7 +66,7 @@ export function SearchOverlay({ open, onClose, onSelect }: SearchOverlayProps) {
           )}
           {results.length === 0 && !q.trim() && (
             <div className="mono" style={{ opacity: 0.5, padding: "12px 0" }}>
-              Популярное: платье латина · фрак · туфли 75мм · детский купальник
+              Популярное: Margaret · Bolero · Боди · Брюки · черный
             </div>
           )}
           {results.map((p) => (
@@ -78,11 +78,11 @@ export function SearchOverlay({ open, onClose, onSelect }: SearchOverlayProps) {
               }}
               className="search-result-row"
             >
-              <Placeholder tag="" src={IMAGES.product(p.id, 0, 200, 267)} style={{ width: 60, aspectRatio: "3/4" }} />
+              <Placeholder tag="" src={p.images[0]} alt={p.name} style={{ width: 60, aspectRatio: "3/4" }} />
               <div>
                 <div className="brand-tag" style={{ opacity: 0.5 }}>{p.brand}</div>
                 <div style={{ fontSize: 15 }}>{p.name}</div>
-                <div className="mono" style={{ opacity: 0.5, marginTop: 2 }}>{p.sub}</div>
+                <div className="mono" style={{ opacity: 0.5, marginTop: 2 }}>{p.sub} · {p.colorName}</div>
               </div>
               <div className="mono">{rub(p.price)}</div>
             </button>

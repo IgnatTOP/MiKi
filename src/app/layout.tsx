@@ -3,9 +3,9 @@ import type { ReactNode } from "react";
 import "@shared/styles/globals.css";
 
 export const metadata: Metadata = {
-  title: "MiKi · Ballroom Atelier",
+  title: "MiKi · Dance Wear",
   description:
-    "MiKi — мульти-бренд танцевальной одежды по бальным танцам. Latin, Standard, тренировочное, конкурс. Москва.",
+    "MiKi — тренировочные боди и брюки для бальных танцев. Реальный каталог, фото, цены и заказ через менеджера.",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

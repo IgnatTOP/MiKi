@@ -11,10 +11,9 @@ interface NavLink {
 const LINKS: NavLink[] = [
   { id: "home", label: "Главная" },
   { id: "shop", label: "Каталог" },
-  { id: "women", label: "Женское" },
-  { id: "men", label: "Мужское" },
-  { id: "kids", label: "Детское" },
-  { id: "shoes", label: "Обувь" },
+  { id: "training", label: "Тренировочная" },
+  { id: "tournament", label: "Турнир" },
+  { id: "sizes", label: "Размеры" },
   { id: "about", label: "О бренде" },
   { id: "contact", label: "Контакты" },
 ];
